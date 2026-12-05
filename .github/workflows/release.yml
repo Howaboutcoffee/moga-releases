@@ -30,5 +30,13 @@ jobs:
           fi
           [[ $(gh release view "$tag" --json isDraft -q .isDraft) == true ]]
           gh release upload "$tag" "${files[@]}" --clobber
-          gh release edit "$tag" --draft=false
+          if [[ $tag == v0.0.0-transport.* ]]; then
+            verify=$(mktemp -d)
+            gh release download "$tag" -D "$verify"
+            (cd "$verify" && sha256sum --check --strict SHA256SUMS)
+            gh release delete "$tag" --yes
+            echo "Verified both synthetic archives and all installer assets in a temporary draft."
+          else
+            gh release edit "$tag" --draft=false
+          fi
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
