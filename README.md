@@ -14,7 +14,7 @@ curl -fsSLo install-moga.sh https://raw.githubusercontent.com/Howaboutcoffee/mog
 
 默认实例由 `moga.service` 管理。命名实例使用 `moga@实例名.service`。安装末尾会列出管理命令。
 
-## Moga v0.2.0 for Linux amd64
+## Moga v0.2.1 for Linux amd64
 
 Rust 单进程运行时，静态 musl 构建。支持 xiaov2board（metaBoard）和 xboard，节点类型限 vless、trojan、shadowsocks、hysteria、tsubasa。含 mimalloc、进程级 THP 关闭及账本 last_push_ok_at 记录。
 
